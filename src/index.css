@@ -1,14 +1,45 @@
-@import 'tailwindcss';
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", sans-serif;
+  --font-mono: "Roboto Mono", monospace;
+  --color-paper: #ffffff;
+  --color-ink: #000000;
+  --color-line: #dddddd;
+  --color-muted: #a5a5a5;
+}
 
 @layer base {
   html {
+    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  button,
+  a,
+  select {
+    cursor: pointer;
+  }
+
+  img {
+    display: block;
+  }
+
+  ::selection {
+    background: #000000;
+    color: #ffffff;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
     outline: 2px solid currentColor;
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -21,4 +52,32 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+.display,
+.brand {
+  font-family: "Neue Montreal", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.35rem;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: #000000;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 250ms ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
