@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Explore, buy, and sell pre-loved fashion in an editorial-style marketplace with tools to manage listings, purchases, and sales.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
